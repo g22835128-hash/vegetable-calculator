@@ -1,11 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
-import sqlite3
+setup()from flask import Flask, render_template, request, redirect, url_for import sqlite3 
 from datetime import datetime
 
-app = Flask(__name__)
-DB = "velmurugan.db"
-
-def connect():
+app = Flask(__name__) DB = "velmurugan.db" if __name__ == "__main__": def connect():
+    app.run(host="0.0.0.0", port=5000, debug=False)
+return redirect(url_for("home"))
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
     return con
