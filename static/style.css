@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+  --black: #050505;
+  --white: #FFFFFF;
+  --red: #E50914;
+  --card: #242424;
+  --grey: #AAAAAA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Oswald', sans-serif;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+
+h1, h2, h3 {
+  color: var(--white);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #393939;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #555;
+  border-radius: 10px;
+  background: #111;
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-size: 17px;
+}
+
+button, .btn {
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  padding: 13px 17px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+a {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.footer {
+  margin-top: 35px;
+  padding: 24px 12px;
+  text-align: center;
+  background: #111;
+  border-top: 2px solid var(--red);
+  border-radius: 15px;
+}
+
+.footer .founder {
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.footer .role {
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer .copyright {
+  color: var(--grey);
+  font-size: 12px;
+}

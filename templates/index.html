@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEGETABLE CALCULATOR</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1 style="text-align:center;color:#E50914;font-size:32px">VEGETABLE CALCULATOR</h1>
+<p style="text-align:center;color:#aaa">PREMIUM BILLING SYSTEM</p>
+
+<div class="card">
+<h2>SEARCH PRODUCT</h2>
+<input type="text" id="search" placeholder="Search product name..." oninput="filterProducts()">
+</div>
+
+<div class="card">
+<h2>PRODUCT LIST</h2>
+{% for product in products %}
+<div class="card product-item">
+<form action="/save_product/{{ product.id }}" method="POST">
+<input type="text" name="name" class="product-name" placeholder="Enter Product Name {{ loop.index }}" value="{{ product.name }}">
+<button type="submit">SAVE NAME</button>
+<a href="/billing/{{ product.id }}"><button type="button">OPEN BILLING</button></a>
+</form>
+</div>
+{% endfor %}
+</div>
+
+<div class="footer">
+<div class="founder">GURU VISHWA PANDI</div>
+<div class="role">FOUNDER & CREATOR</div>
+<div class="copyright">© 2026 VEGETABLE CALCULATOR</div>
+</div>
+</div>
+
+<script>
+function filterProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product-item').forEach(item=>{
+item.style.display=item.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>

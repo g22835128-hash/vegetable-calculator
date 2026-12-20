@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BILL HISTORY - VEGETABLE CALCULATOR</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.history-item{background:#242424;border:1px solid #444;border-left:4px solid #E50914;border-radius:14px;padding:16px;margin:12px 0}
+.amount{color:#E50914;font-size:24px;font-weight:bold}
+.meta{color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 style="text-align:center;color:#E50914">BILL HISTORY</h1>
+<div class="card">
+{% if bills %}
+{% for bill in bills %}
+<div class="history-item">
+<h2>{{ bill.product_name }}</h2>
+<p class="meta">WEIGHT: {{ bill.weight }}</p>
+<p class="meta">DATE: {{ bill.created_at }}</p>
+<div class="amount">₹ {{ "%.2f"|format(bill.amount) }}</div>
+</div>
+{% endfor %}
+{% else %}
+<p style="text-align:center;color:#aaa">No bills saved yet.</p>
+{% endif %}
+</div>
+<a href="/">← BACK TO HOME</a>
+<div class="footer">
+<div class="founder">GURU VISHWA PANDI</div>
+<div class="role">FOUNDER & CREATOR</div>
+<div class="copyright">© 2026 VEGETABLE CALCULATOR</div>
+</div>
+</div>
+</body>
+</html>
